@@ -8,7 +8,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, classification_report
 
-DATA_PATH = os.getenv("DATA_PATH", "data/preprocessed/loan_processed.csv")
+DATA_PATH = os.getenv("DATA_PATH", "data/processed/loan_processed.csv")
 TARGET_COL = os.getenv("TARGET_COL", "loan_approved")
 MODEL_OUT = os.getenv("MODEL_OUT", "models/baseline_logreg.joblib")
 
@@ -47,3 +47,31 @@ def main():
 #B3-----------------------------------------------------------------------------------------------------------
 
     model.fit(X_train, y_train)
+
+#B4-----------------------------------------------------------------------------------------------------------
+
+    y_pred = model.predict(X_test)
+
+    acc = accuracy_score(y_test, y_pred)
+    prec = precision_score(y_test,y_pred,zero_division=0)
+    rec = recall_score(y_test, y_pred, zero_division=0)
+    f1 = f1_score(y_test, y_pred, zero_division=0)
+
+    print("BASELINE LOGISTIC REGRESSION:")
+    print(f"Accuracy : {acc:.4f}")
+    print(f"Precision : {prec:.4f}")
+    print(f"Recall : {rec:.4f}")
+    print(f"F1 Score : {f1:.4f}\n")
+
+    print("Confusion Matrix:")
+    print(confusion_matrix(y_test, y_pred))
+    print("\n")
+    print("Classification Report:")
+    print(classification_report(y_test, y_pred, zero_division=0))
+
+    os.makedirs(os.path.dirname(MODEL_OUT), exist_ok=True)
+    joblib.dump(model, MODEL_OUT)
+    print(f"\nSaved Model to: {MODEL_OUT}")
+
+if __name__ == "__main__":
+    main()
