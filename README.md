@@ -45,4 +45,5 @@ Instructions:
                                                                 Accuracy : 0.8700
                                                                 Precision : 0.9348
                                                                 Recall : 0.8836
+
                                                                 F1 Score : 0.9085
