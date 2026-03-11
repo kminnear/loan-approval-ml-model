@@ -1,49 +1,173 @@
-<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
+# Loan Approval Prediction – Machine Learning Model
 
-# WESTERN GOVERNORS UNIVERSITY
+## Overview
 
-## D683 – ADVANCED AI AND ML
+This project implements a **machine learning pipeline to predict loan approval outcomes** based on applicant financial and demographic information.
+The goal is to assist financial institutions in **automating loan risk evaluation** and improving decision-making through data-driven predictions.
 
-Welcome to Advanced AI and ML!
+This project was developed as part of coursework in **Advanced AI and Machine Learning** and demonstrates practical implementation of an end-to-end ML workflow including preprocessing, training, optimization, and evaluation.
 
-#C1-------------------------------------------------------------------------------------------------------------
+---
 
-Requirements:
- Software - Visual Studio Code
-            Python 3.14
-            Python Libraries including pandas, scikit-learn, numpy, joblib
+## Technologies Used
 
- Hardware - Machine running windows, MacOS, or linux
-            Multi-Core 64-bit Processor
-            Minimum of 8 GB RAM
-            Minimum 1 GB free storage
+* Python
+* Pandas
+* NumPy
+* Scikit-learn
+* Joblib
 
-#C2-------------------------------------------------------------------------------------------------------------
+Development Environment:
 
-Instructions:
+* Python 3.x
+* Visual Studio Code
 
-1. Clone to local machine:
-        git clone <https://gitlab.com/wgu-gitlab-environment/student-repos/kminne4/d683-advanced-ai-and-ml.git>
-        cd d683-advanced-ai-and-ml
+---
 
-2. Install python libraries necessary:
-        pip install pandas scikit-learn numpy joblib
+## Machine Learning Pipeline
 
-3. Ensure dataset is in right location:
-        Place dataset file in data/raw/loanapproval.csv if it is not already
+The project follows a standard ML workflow:
 
-4. Data preprocessing:
-        Run preprocess.py which creates the output file at data/processed/loan_processed.csv
+1. Data ingestion
+2. Data preprocessing and feature preparation
+3. Baseline model training
+4. Model optimization
+5. Performance evaluation
 
-5. Train base model
-        Run train.py which creates output model file at models/baseline_logreg.joblib
+---
 
-6. Model Optimization:
-        Run tune.py which creates output optimized model file at models/tuned_logreg.joblib
-7. Output:
-        Program will print evaluation metrics that look like this:
-                                                                Accuracy : 0.8700
-                                                                Precision : 0.9348
-                                                                Recall : 0.8836
+## Model Performance
 
-                                                                F1 Score : 0.9085
+Example evaluation metrics from the trained model:
+
+| Metric    | Score  |
+| --------- | ------ |
+| Accuracy  | 0.8700 |
+| Precision | 0.9348 |
+| Recall    | 0.8836 |
+| F1 Score  | 0.9085 |
+
+These metrics indicate strong predictive performance and balanced classification capability.
+
+---
+
+## Project Structure
+
+loan-approval-ml-model/
+
+```
+data/
+   raw/
+      loanapproval.csv
+   processed/
+      loan_processed.csv
+
+models/
+   baseline_logreg.joblib
+   tuned_logreg.joblib
+
+preprocess.py
+train.py
+tune.py
+```
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/kminnear/loan-approval-ml-model.git
+cd loan-approval-ml-model
+```
+
+Install dependencies:
+
+```bash
+pip install pandas scikit-learn numpy joblib
+```
+
+---
+
+## Running the Project
+
+### 1. Add Dataset
+
+Place the dataset in:
+
+```
+data/raw/loanapproval.csv
+```
+
+### 2. Preprocess Data
+
+```
+python preprocess.py
+```
+
+Output:
+
+```
+data/processed/loan_processed.csv
+```
+
+---
+
+### 3. Train Baseline Model
+
+```
+python train.py
+```
+
+Output model:
+
+```
+models/baseline_logreg.joblib
+```
+
+---
+
+### 4. Run Model Optimization
+
+```
+python tune.py
+```
+
+Output optimized model:
+
+```
+models/tuned_logreg.joblib
+```
+
+---
+
+## Key Learning Outcomes
+
+This project demonstrates:
+
+* Machine learning pipeline development
+* Data preprocessing and feature preparation
+* Model training and evaluation
+* Hyperparameter optimization
+* Model performance analysis
+
+---
+
+## Future Improvements
+
+Potential enhancements include:
+
+* Testing additional algorithms such as Random Forest or Gradient Boosting
+* Feature engineering improvements
+* Model explainability using SHAP or feature importance
+* Deployment as an API for real-time predictions
+
+---
+
+## Author
+
+Kyle Minnear
+Computer Science – Machine Learning Focus
+
+
